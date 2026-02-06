@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🎀 MRUN 🥰</title>
+
+<style>
+body{
+margin:0;
+font-family:Poppins, sans-serif;
+background:linear-gradient(#ffe6f0,#fff);
+text-align:center;
+}
+h1{color:#ff4d6d;margin-top:20px;}
+#countdown{font-size:14px;color:#ff4d6d;}
+#puppy{width:220px;animation:float 3s infinite;}
+@keyframes float{50%{transform:translateY(-10px);}}
+.roses{display:flex;justify-content:center;gap:20px;margin:30px;}
+.rose{font-size:48px;cursor:pointer;}
+#note{
+display:none;background:#fff;width:90%;max-width:350px;
+margin:auto;padding:20px;border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+button{border:none;padding:10px 16px;border-radius:20px;margin:5px;}
+#again{background:#ffd6e0;}
+#share{background:#ff4d6d;color:#fff;}
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Rose Day 🎀 MRUN 🥰</h1>
+<div id="countdown"></div>
+
+<img id="puppy"
+src="https://media.tenor.com/2roX3uxz_68AAAAi/cute-dog.gif">
+
+<p>From 💫 ARYAN 🔥 with love 🌹</p>
+
+<div class="roses">
+<div class="rose" onclick="pluck()">🌹</div>
+<div class="rose" onclick="pluck()">🌹</div>
+<div class="rose" onclick="pluck()">🌹</div>
+</div>
+
+<div id="note">
+<div id="message"></div>
+<button id="again" onclick="again()">🌸 Another Flower</button>
+<button id="share" onclick="share()">📸 Insta Story</button>
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d9e1b7d61.mp3">
+</audio>
+
+<script>
+const messages=[
+"🎀 MRUN 🥰 Tum meri zarurat ho 🌹 – 💫 ARYAN 🔥",
+"🎀 MRUN 🥰 Tumhari smile meri duniya hai ❤️ – 💫 ARYAN 🔥",
+"🎀 MRUN 🥰 Har rose se zyada special ho 🌸 – 💫 ARYAN 🔥"
+];
+function pluck(){
+message.innerHTML=messages[Math.floor(Math.random()*messages.length)];
+note.style.display="block";
+}
+function again(){note.style.display="none";}
+function share(){
+navigator.share?navigator.share({text:message.innerText}):
+alert("Screenshot leke Insta story pe daalna 📸");
+}
+setInterval(()=>{
+let n=new Date(),m=new Date();m.setHours(24,0,0,0);
+let d=m-n;
+countdown.innerText="Surprise unlocks in 💖 "+
+Math.floor(d/36e5)+"h "+Math.floor(d/6e4)%60+"m";
+},1000);
+</script>
+
+</body>
+</html>
